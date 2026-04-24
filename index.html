@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#2f6f63" />
+    <meta name="description" content="LactoMi — бесплатное PWA-приложение для первичной расшифровки анализов микробиоты по фото, PDF и ручному вводу." />
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="icon" href="icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="icons/icon-192.png" />
+    <title>LactoMi App</title>
+    <script type="module" crossorigin src="./assets/index-DhAI7N6x.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-D2XJ_Kej.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="hero">
+        <div class="brand">
+          <img src="logo.jpg" alt="LactoMi" class="brand-logo" />
+          <div>
+            <p class="eyebrow">LactoMi App</p>
+            <h1>Расшифровка анализа микробиоты</h1>
+          </div>
+        </div>
+        <p class="hero-text">
+          Приложение работает прямо в браузере: принимает фото, PDF и ручной ввод. Файлы не отправляются на сервер — обработка идёт на устройстве.
+        </p>
+        <div class="hero-actions">
+          <button id="installBtn" class="btn btn-secondary hidden" type="button">Установить как приложение</button>
+          <button id="loadSampleBtn" class="btn btn-ghost" type="button">Вставить пример</button>
+        </div>
+      </header>
+
+      <main>
+        <section class="card">
+          <div class="section-head">
+            <div>
+              <h2>1. Загрузите анализ или вставьте текст</h2>
+              <p>Поддерживается PDF, JPG, PNG и WEBP. Для фото лучше выбирать чёткий снимок без бликов.</p>
+            </div>
+          </div>
+
+          <label class="drop-zone" id="dropZone">
+            <input id="fileInput" type="file" accept="application/pdf,image/*,.pdf,.jpg,.jpeg,.png,.webp" />
+            <span class="drop-title">Выбрать файл</span>
+            <span class="drop-subtitle" id="fileInfo">или перетащите фото/PDF сюда</span>
+          </label>
+
+          <div class="grid two">
+            <label class="field">
+              <span>Сколько страниц PDF распознавать, если PDF — скан</span>
+              <input id="maxPagesInput" type="number" min="1" max="10" value="3" />
+            </label>
+            <label class="field">
+              <span>Языки OCR</span>
+              <select id="ocrLangInput">
+                <option value="rus+eng" selected>Русский + English</option>
+                <option value="rus">Только русский</option>
+                <option value="eng">Только English</option>
+              </select>
+            </label>
+          </div>
+
+          <label class="field manual-field">
+            <span>Ручной ввод или распознанный текст</span>
+            <textarea id="textInput" rows="12" placeholder="Сюда можно вставить текст анализа вручную. Также сюда появится текст после распознавания фото или PDF."></textarea>
+          </label>
+
+          <div class="actions">
+            <button id="recognizeBtn" class="btn btn-secondary" type="button">Распознать файл</button>
+            <button id="analyzeBtn" class="btn btn-primary" type="button">Расшифровать</button>
+            <button id="clearBtn" class="btn btn-ghost" type="button">Очистить</button>
+          </div>
+
+          <div id="statusBox" class="status idle" aria-live="polite">Готово к работе.</div>
+          <progress id="progressBar" class="progress hidden" max="100" value="0"></progress>
+        </section>
+
+        <section class="card result-card">
+          <div class="section-head">
+            <div>
+              <h2>2. Результат</h2>
+              <p>Это образовательная расшифровка. Она не заменяет врача и не ставит диагноз.</p>
+            </div>
+            <button id="copyBtn" class="btn btn-ghost" type="button">Скопировать</button>
+          </div>
+          <div id="resultBox" class="result empty">Здесь появится расшифровка.</div>
+          <div id="markersBox" class="markers"></div>
+        </section>
+
+        <section class="card tips">
+          <h2>Как сделать фото, чтобы OCR сработал лучше</h2>
+          <ul>
+            <li>Снимайте лист ровно сверху, без сильного наклона.</li>
+            <li>Не обрезайте края таблицы и названия показателей.</li>
+            <li>Избегайте бликов, теней и размытия.</li>
+            <li>Лучше отправлять исходный JPG/PNG, а не скриншот из мессенджера.</li>
+          </ul>
+        </section>
+      </main>
+    </div>
+
+  </body>
+</html>
